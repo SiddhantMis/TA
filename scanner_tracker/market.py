@@ -1,16 +1,20 @@
 """One closed-session data contract for live scans and deterministic replay."""
 from __future__ import annotations
 
+import csv
 from datetime import datetime, timedelta
+import io
 from zoneinfo import ZoneInfo
 import re
 import time
 import json
 from urllib.parse import urlparse
+import zipfile
 
 import numpy as np
 import pandas as pd
 import pandas_market_calendars as mcal
+import requests
 
 from .repository import clean, digest
 
@@ -19,6 +23,20 @@ BENCHMARK = "NIFTYBEES.NS"
 OHLCV = ["Open", "High", "Low", "Close", "Volume"]
 OHLC_FLOAT_EPSILON = 1e-9
 REPAIR_LOOKBACK_DAYS = 7
+BHAVCOPY_BASIS_TOLERANCE = 0.02
+BHAVCOPY_APPEND_MAX_GAP_DAYS = 10
+BHAVCOPY_APPEND_CONTINUITY_TOLERANCE = 0.22
+NSE_BHAVCOPY_URLS = (
+    "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{ymd}_F_0000.csv.zip",
+    "https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{ymd}_F_0000.csv.zip",
+)
+NSE_ARCHIVE_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "application/zip,application/octet-stream,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.nseindia.com/",
+}
+NSE_EQUITY_SERIES_PRIORITY = {"EQ": 0, "BE": 1, "BZ": 2, "SM": 3, "ST": 4}
 
 
 def _format_fetch_error(exc):
@@ -38,6 +56,90 @@ def symbol_name(value):
     if not symbol.endswith(".NS"):
         symbol += ".NS"
     return symbol
+
+
+def _nse_ticker(symbol):
+    clean_sym = str(symbol).strip().upper()
+    return clean_sym[:-3] if clean_sym.endswith(".NS") else clean_sym
+
+
+def _fetch_nse_bhavcopy_zip(session_date):
+    ymd = str(session_date).replace("-", "")
+    if not re.fullmatch(r"\d{8}", ymd):
+        return None
+    for template in NSE_BHAVCOPY_URLS:
+        url = template.format(ymd=ymd)
+        try:
+            response = requests.get(url, headers=NSE_ARCHIVE_HEADERS, timeout=(10, 25))
+            if response.status_code == 200 and response.content.startswith(b"PK"):
+                return response.content
+        except requests.RequestException:
+            continue
+    return None
+
+
+def parse_nse_bhavcopy_zip(content, expected_date):
+    if not content:
+        return {}
+    best = {}
+    try:
+        with zipfile.ZipFile(io.BytesIO(content)) as archive:
+            csv_names = [name for name in archive.namelist() if name.lower().endswith(".csv")]
+            if not csv_names:
+                return {}
+            with archive.open(csv_names[0]) as handle:
+                text_stream = io.TextIOWrapper(handle, encoding="utf-8-sig", newline="")
+                reader = csv.DictReader(text_stream)
+                if not reader.fieldnames:
+                    return {}
+                field_map = {name.strip(): name for name in reader.fieldnames if name}
+                required = ("TckrSymb", "SctySrs", "OpnPric", "HghPric", "LwPric", "ClsPric", "TtlTradgVol")
+                if not all(col in field_map for col in required):
+                    return {}
+                date_col = field_map.get("TradDt") or field_map.get("BizDt")
+                for raw_row in reader:
+                    if date_col:
+                        row_date = (raw_row.get(date_col) or "").strip()
+                        if row_date != expected_date:
+                            continue
+                    series = (raw_row.get(field_map["SctySrs"]) or "").strip().upper()
+                    priority = NSE_EQUITY_SERIES_PRIORITY.get(series)
+                    if priority is None:
+                        continue
+                    ticker = (raw_row.get(field_map["TckrSymb"]) or "").strip().upper()
+                    if not ticker:
+                        continue
+                    if ticker in best and best[ticker][0] <= priority:
+                        continue
+                    try:
+                        open_v = float((raw_row.get(field_map["OpnPric"]) or "").strip())
+                        high_v = float((raw_row.get(field_map["HghPric"]) or "").strip())
+                        low_v = float((raw_row.get(field_map["LwPric"]) or "").strip())
+                        close_v = float((raw_row.get(field_map["ClsPric"]) or "").strip())
+                        vol_v = float((raw_row.get(field_map["TtlTradgVol"]) or "").strip())
+                    except ValueError:
+                        continue
+                    if any(not np.isfinite(v) for v in (open_v, high_v, low_v, close_v, vol_v)):
+                        continue
+                    if open_v <= 0 or high_v <= 0 or low_v <= 0 or close_v <= 0 or vol_v < 0:
+                        continue
+                    if high_v + OHLC_FLOAT_EPSILON < max(open_v, close_v, low_v):
+                        continue
+                    if low_v - OHLC_FLOAT_EPSILON > min(open_v, close_v, high_v):
+                        continue
+                    best[ticker] = (
+                        priority,
+                        {
+                            "Open": open_v,
+                            "High": high_v,
+                            "Low": low_v,
+                            "Close": close_v,
+                            "Volume": vol_v,
+                        },
+                    )
+    except (zipfile.BadZipFile, UnicodeDecodeError, KeyError, OSError):
+        return {}
+    return {ticker: bar for ticker, (_, bar) in best.items()}
 
 
 def session_schedule(start, end):
@@ -179,6 +281,43 @@ def _can_recover_latest_close(d, cutoff):
     return True
 
 
+def _can_append_latest_bar(d, cutoff):
+    if d.empty or d.index[-1] >= cutoff:
+        return False
+    if (cutoff - d.index[-1]).days > BHAVCOPY_APPEND_MAX_GAP_DAYS:
+        return False
+    missing, non_pos, inconsistent = _invalid_ohlcv_mask(d)
+    return not (missing | non_pos | inconsistent).any()
+
+
+def _ohlc_basis_matches(d, cutoff, bar):
+    for col in ("Open", "High", "Low"):
+        yahoo_val = float(d.at[cutoff, col])
+        nse_val = float(bar[col])
+        if nse_val <= 0 or abs(yahoo_val - nse_val) / nse_val > BHAVCOPY_BASIS_TOLERANCE:
+            return False
+    return True
+
+
+def _splice_bar_into_frame(d, cutoff, bar):
+    for col in OHLCV:
+        val = float(bar[col])
+        if pd.api.types.is_integer_dtype(d[col].dtype):
+            if val.is_integer():
+                d.at[cutoff, col] = int(val)
+            else:
+                d[col] = d[col].astype("float64")
+                d.at[cutoff, col] = val
+        else:
+            d.at[cutoff, col] = val
+    if (
+        "Adj Close" in d.columns
+        and (pd.isna(d.at[cutoff, "Adj Close"]) or not np.isfinite(d.at[cutoff, "Adj Close"]))
+        and _no_corporate_actions_on_date(d, cutoff)
+    ):
+        d.at[cutoff, "Adj Close"] = float(bar["Close"])
+
+
 def _recover_latest_close_from_adj_close(d, cutoff):
     if "Adj Close" not in d.columns or not _no_corporate_actions_on_date(d, cutoff):
         return False
@@ -274,6 +413,60 @@ def payload_frame(payload):
 class YahooProvider:
     source = "Yahoo Finance via yfinance"
 
+    def __init__(self, *, bhavcopy_loader=None):
+        self._bhavcopy_loader = bhavcopy_loader
+        self._bhavcopy_cache = {}
+
+    def _bhavcopy_for(self, cutoff):
+        session_date = cutoff.date().isoformat()
+        if session_date not in self._bhavcopy_cache:
+            loader = self._bhavcopy_loader or _fetch_nse_bhavcopy_zip
+            raw_zip = loader(session_date)
+            self._bhavcopy_cache[session_date] = parse_nse_bhavcopy_zip(raw_zip, session_date) if raw_zip else None
+        return self._bhavcopy_cache[session_date]
+
+    def _recover_latest_bar_from_bhavcopy(self, symbol, d, cutoff):
+        bhavcopy = self._bhavcopy_for(cutoff)
+        bar = bhavcopy.get(_nse_ticker(symbol)) if bhavcopy else None
+        if not bar or not _ohlc_basis_matches(d, cutoff, bar):
+            return False
+        _splice_bar_into_frame(d, cutoff, bar)
+        return True
+
+    def _append_latest_bar_from_bhavcopy(self, symbol, d, cutoff):
+        bhavcopy = self._bhavcopy_for(cutoff)
+        bar = bhavcopy.get(_nse_ticker(symbol)) if bhavcopy else None
+        if not bar:
+            return d
+        prev_close = float(d.iloc[-1]["Close"])
+        if prev_close <= 0:
+            return d
+        if (
+            abs(bar["Open"] - prev_close) / prev_close > BHAVCOPY_APPEND_CONTINUITY_TOLERANCE
+            or abs(bar["Close"] - prev_close) / prev_close > BHAVCOPY_APPEND_CONTINUITY_TOLERANCE
+        ):
+            return d
+        row_data = {}
+        for col in d.columns:
+            if col in OHLCV:
+                val = float(bar[col])
+                if pd.api.types.is_integer_dtype(d[col].dtype) and val.is_integer():
+                    row_data[col] = int(val)
+                else:
+                    row_data[col] = val
+            elif col == "Adj Close":
+                row_data[col] = float(bar["Close"])
+            elif col in ("Dividends", "Stock Splits", "Capital Gains"):
+                row_data[col] = 0.0
+            else:
+                row_data[col] = np.nan
+        addition = pd.DataFrame([row_data], index=pd.DatetimeIndex([cutoff], name=d.index.name))
+        for col in d.columns:
+            if pd.api.types.is_integer_dtype(d[col].dtype) and not pd.api.types.is_integer_dtype(addition[col].dtype):
+                d = d.copy()
+                d[col] = d[col].astype("float64")
+        return pd.concat([d, addition]).sort_index()
+
     def _download_and_normalize(self, yf, symbol, start, cutoff):
         raw = yf.download(
             symbol,
@@ -289,7 +482,10 @@ class YahooProvider:
         d = _prepare_frame(raw, cutoff)
         if _can_recover_latest_close(d, cutoff):
             if not _recover_latest_close_from_adj_close(d, cutoff):
-                _recover_latest_close_via_repair(yf, symbol, d, cutoff)
+                if not self._recover_latest_bar_from_bhavcopy(symbol, d, cutoff):
+                    _recover_latest_close_via_repair(yf, symbol, d, cutoff)
+        elif _can_append_latest_bar(d, cutoff):
+            d = self._append_latest_bar_from_bhavcopy(symbol, d, cutoff)
         return _validate_prepared_frame(d)
 
     def fetch(self, symbol, as_of, previous=None):
