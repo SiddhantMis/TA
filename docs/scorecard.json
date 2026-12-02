@@ -1,17 +1,22 @@
 {
  "schema_version": 3,
  "status": "tracking",
- "snapshots": 12,
+ "snapshots": 13,
  "month_end_snapshots": 1,
  "first_snapshot": "2026-10-30",
- "missing_month_ends": [],
+ "missing_month_ends": [
+  {
+   "month": "2026-11",
+   "expected_signal_date": "2026-11-30"
+  }
+ ],
  "snapshots_outside_price_window": [],
  "monthly": [
   {
    "month": "2026-10",
    "signal_date": "2026-10-30",
    "entry_date": "2026-11-02",
-   "exit_date": "2026-11-23",
+   "exit_date": "2026-12-02",
    "regime": "UNFILTERED",
    "in_cash": false,
    "status": "open",
@@ -47,12 +52,12 @@
    "liquid_missing_count": 0,
    "missing_turnover_tickers": [],
    "turnover_l1": 1.0000000000000002,
-   "same_universe_equal_weight": 0.054195867534285576,
-   "nifty50": 0.09239471349645156,
-   "excess_vs_universe": -0.07991379457654851,
-   "excess_vs_nifty": -0.1181126405387145,
-   "top20_gross": -0.024217927042262933,
-   "top20_net": -0.025717927042262934
+   "same_universe_equal_weight": 0.06882323073572783,
+   "nifty50": 0.10454795400352146,
+   "excess_vs_universe": -0.01974763574556907,
+   "excess_vs_nifty": -0.055472359013362706,
+   "top20_gross": 0.050575594990158755,
+   "top20_net": 0.049075594990158754
   }
  ],
  "cumulative": {
@@ -66,13 +71,18 @@
   "simple": {
    "label": "Simple (month-end, no buffer, BEAR=cash)",
    "signals": 1,
-   "missing_signals": [],
+   "missing_signals": [
+    {
+     "month": "2026-11",
+     "expected_signal_date": "2026-11-30"
+    }
+   ],
    "monthly": [
     {
      "month": "2026-10",
      "signal_date": "2026-10-30",
      "entry_date": "2026-11-02",
-     "exit_date": "2026-11-23",
+     "exit_date": "2026-12-02",
      "regime": "BEAR",
      "in_cash": true,
      "status": "open",
@@ -89,10 +99,10 @@
      "turnover_l1": 0,
      "gross": 0.0,
      "net": 0.0,
-     "same_universe_equal_weight": 0.054195867534285576,
-     "nifty50": 0.09239471349645156,
-     "excess_vs_universe": -0.054195867534285576,
-     "excess_vs_nifty": -0.09239471349645156
+     "same_universe_equal_weight": 0.06882323073572783,
+     "nifty50": 0.10454795400352146,
+     "excess_vs_universe": -0.06882323073572783,
+     "excess_vs_nifty": -0.10454795400352146
     }
    ],
    "cumulative": {
@@ -106,13 +116,18 @@
   "live": {
    "label": "Live (>=28th / Feb last, top-30 buffer, BEAR=cash)",
    "signals": 1,
-   "missing_signals": [],
+   "missing_signals": [
+    {
+     "month": "2026-11",
+     "expected_signal_date": "2026-11-30"
+    }
+   ],
    "monthly": [
     {
      "month": "2026-10",
      "signal_date": "2026-10-30",
      "entry_date": "2026-11-02",
-     "exit_date": "2026-11-23",
+     "exit_date": "2026-12-02",
      "regime": "BEAR",
      "in_cash": true,
      "status": "open",
@@ -129,10 +144,10 @@
      "turnover_l1": 0,
      "gross": 0.0,
      "net": 0.0,
-     "same_universe_equal_weight": 0.054195867534285576,
-     "nifty50": 0.09239471349645156,
-     "excess_vs_universe": -0.054195867534285576,
-     "excess_vs_nifty": -0.09239471349645156
+     "same_universe_equal_weight": 0.06882323073572783,
+     "nifty50": 0.10454795400352146,
+     "excess_vs_universe": -0.06882323073572783,
+     "excess_vs_nifty": -0.10454795400352146
     }
    ],
    "cumulative": {
@@ -146,13 +161,18 @@
   "raw_top20": {
    "label": "Raw top-20 (month-end, no buffer, no regime filter)",
    "signals": 1,
-   "missing_signals": [],
+   "missing_signals": [
+    {
+     "month": "2026-11",
+     "expected_signal_date": "2026-11-30"
+    }
+   ],
    "monthly": [
     {
      "month": "2026-10",
      "signal_date": "2026-10-30",
      "entry_date": "2026-11-02",
-     "exit_date": "2026-11-23",
+     "exit_date": "2026-12-02",
      "regime": "UNFILTERED",
      "in_cash": false,
      "status": "open",
@@ -188,12 +208,12 @@
      "liquid_missing_count": 0,
      "missing_turnover_tickers": [],
      "turnover_l1": 1.0000000000000002,
-     "same_universe_equal_weight": 0.054195867534285576,
-     "nifty50": 0.09239471349645156,
-     "excess_vs_universe": -0.07991379457654851,
-     "excess_vs_nifty": -0.1181126405387145,
-     "top20_gross": -0.024217927042262933,
-     "top20_net": -0.025717927042262934
+     "same_universe_equal_weight": 0.06882323073572783,
+     "nifty50": 0.10454795400352146,
+     "excess_vs_universe": -0.01974763574556907,
+     "excess_vs_nifty": -0.055472359013362706,
+     "top20_gross": 0.050575594990158755,
+     "top20_net": 0.049075594990158754
     }
    ],
    "cumulative": {
@@ -217,33 +237,33 @@
    "raw_status": "open",
    "simple_net": 0.0,
    "live_net": 0.0,
-   "raw_top20_net": -0.025717927042262934,
-   "same_universe_equal_weight": 0.054195867534285576,
-   "nifty50": 0.09239471349645156
+   "raw_top20_net": 0.049075594990158754,
+   "same_universe_equal_weight": 0.06882323073572783,
+   "nifty50": 0.10454795400352146
   }
  ],
  "daily_forward": {
   "5d": {
-   "expected_snapshots": 10,
-   "snapshots": 10,
+   "expected_snapshots": 12,
+   "snapshots": 12,
    "incomplete_snapshots": 0,
-   "mean_excess_vs_nifty": -0.04598559962373703,
-   "share_positive": 0.1,
-   "setup_fired_n": 30,
-   "setup_fired_mean_excess": -0.04052952754882515,
-   "no_setup_n": 170,
-   "no_setup_mean_excess": -0.0469484358722509
+   "mean_excess_vs_nifty": -0.03802765003023932,
+   "share_positive": 0.16666666666666666,
+   "setup_fired_n": 37,
+   "setup_fired_mean_excess": -0.032129864343084416,
+   "no_setup_n": 203,
+   "no_setup_mean_excess": -0.039102615894400575
   },
   "21d": {
-   "expected_snapshots": 0,
-   "snapshots": 0,
+   "expected_snapshots": 1,
+   "snapshots": 1,
    "incomplete_snapshots": 0,
-   "mean_excess_vs_nifty": null,
-   "share_positive": null,
-   "setup_fired_n": 0,
-   "setup_fired_mean_excess": null,
-   "no_setup_n": 0,
-   "no_setup_mean_excess": null
+   "mean_excess_vs_nifty": -0.053972359013362704,
+   "share_positive": 0.0,
+   "setup_fired_n": 5,
+   "setup_fired_mean_excess": 0.05670210412001806,
+   "no_setup_n": 15,
+   "no_setup_mean_excess": -0.09086384672448962
   },
   "63d": {
    "expected_snapshots": 0,
@@ -258,5 +278,5 @@
   }
  },
  "summary": "Paper log: 1 confirmed month-end snapshot(s) since 2026-10-30; the first completed interval is not available yet.",
- "snapshot_status": "saved leaders_2026-11-23.json"
+ "snapshot_status": "saved leaders_2026-12-02.json"
 }
