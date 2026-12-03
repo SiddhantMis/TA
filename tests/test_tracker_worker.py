@@ -1,16 +1,38 @@
 """Offline provider revisions and EOD publication/locking regressions."""
 from copy import deepcopy
+import io
 from unittest.mock import Mock
+import zipfile
 
 import numpy as np
 import pandas as pd
 import pytest
 
 from scanner_tracker.demo import synthetic_frames
-from scanner_tracker.market import BENCHMARK, YahooProvider, normalize_frame
+from scanner_tracker.market import BENCHMARK, YahooProvider, normalize_frame, parse_nse_bhavcopy_zip
 from scanner_tracker.service import TrackerService
 from scanner_tracker.storage import InputArchive
 from scanner_tracker.worker import run_eod, worker_lock
+
+
+def _make_bhavcopy_zip(rows, filename="BhavCopy_NSE_CM_0_0_0_20261103_F_0000.csv"):
+    header = "TradDt,BizDt,Sgmt,Src,FinInstrmTp,FinInstrmId,ISIN,TckrSymb,SctySrs,OpnPric,HghPric,LwPric,ClsPric,TtlTradgVol\n"
+    lines = [header]
+    for row in rows:
+        lines.append(
+            f"{row['TradDt']},{row['TradDt']},CM,NSE,STK,1,INE000000001,"
+            f"{row['TckrSymb']},{row['SctySrs']},"
+            f"{row['OpnPric']},{row['HghPric']},{row['LwPric']},{row['ClsPric']},{row['TtlTradgVol']}\n"
+        )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(filename, "".join(lines))
+    return buf.getvalue()
+
+
+@pytest.fixture(autouse=True)
+def offline_bhavcopy(monkeypatch):
+    monkeypatch.setattr("scanner_tracker.market._fetch_nse_bhavcopy_zip", lambda session_date: None)
 
 
 @pytest.fixture
@@ -182,6 +204,162 @@ def test_yahoo_provider_does_not_recover_older_bar_nan_close(monkeypatch):
         YahooProvider().fetch("DEMOB.NS", "2026-11-03")
     # Older-bar corruption never triggers repair fallback.
     assert download.call_count == 3
+
+
+def test_parse_nse_bhavcopy_zip_prioritizes_eq_series_and_checks_date():
+    payload = _make_bhavcopy_zip([
+        {"TradDt": "2026-11-03", "TckrSymb": "NIFTYBEES", "SctySrs": "BL", "OpnPric": 100, "HghPric": 101, "LwPric": 99, "ClsPric": 100, "TtlTradgVol": 10},
+        {"TradDt": "2026-11-03", "TckrSymb": "NIFTYBEES", "SctySrs": "EQ", "OpnPric": 298.99, "HghPric": 298.99, "LwPric": 293.01, "ClsPric": 296.04, "TtlTradgVol": 3487560},
+        {"TradDt": "2026-11-03", "TckrSymb": "IIFL", "SctySrs": "N1", "OpnPric": 1000, "HghPric": 1005, "LwPric": 995, "ClsPric": 1002, "TtlTradgVol": 50},
+        {"TradDt": "2026-11-03", "TckrSymb": "IIFL", "SctySrs": "EQ", "OpnPric": 595, "HghPric": 605, "LwPric": 590, "ClsPric": 598.5, "TtlTradgVol": 120000},
+        {"TradDt": "2026-11-03", "TckrSymb": "BESTOCK", "SctySrs": "BE", "OpnPric": 50, "HghPric": 52, "LwPric": 49, "ClsPric": 51.5, "TtlTradgVol": 40000},
+        {"TradDt": "2026-11-03", "TckrSymb": "BONDONLY", "SctySrs": "N2", "OpnPric": 1000, "HghPric": 1010, "LwPric": 995, "ClsPric": 1005, "TtlTradgVol": 100},
+        {"TradDt": "2026-11-02", "TckrSymb": "WRONGDT", "SctySrs": "EQ", "OpnPric": 100, "HghPric": 105, "LwPric": 98, "ClsPric": 102, "TtlTradgVol": 5000},
+    ])
+    parsed = parse_nse_bhavcopy_zip(payload, "2026-11-03")
+    assert set(parsed) == {"NIFTYBEES", "IIFL", "BESTOCK"}
+    assert parsed["NIFTYBEES"]["Close"] == pytest.approx(296.04)
+    assert parsed["IIFL"]["Close"] == pytest.approx(598.5)
+    assert parsed["BESTOCK"]["Close"] == pytest.approx(51.5)
+
+
+def test_yahoo_provider_recovers_latest_nan_close_from_nse_bhavcopy_once_per_run(monkeypatch):
+    frames, benchmark = synthetic_frames("2026-11-03")
+    expected_bench = benchmark.copy()
+    expected_stock = frames["DEMOB.NS"].copy()
+    broken_bench = expected_bench.copy()
+    broken_bench.iloc[-1, broken_bench.columns.get_loc("Close")] = np.nan
+    broken_bench.iloc[-1, broken_bench.columns.get_loc("Adj Close")] = np.nan
+    broken_stock = expected_stock.copy()
+    broken_stock.iloc[-1, broken_stock.columns.get_loc("Close")] = np.nan
+    broken_stock.iloc[-1, broken_stock.columns.get_loc("Adj Close")] = np.nan
+
+    bench_tail = expected_bench.iloc[-1]
+    stock_tail = expected_stock.iloc[-1]
+    bhav_zip = _make_bhavcopy_zip([
+        {
+            "TradDt": "2026-11-03",
+            "TckrSymb": "NIFTYBEES",
+            "SctySrs": "EQ",
+            "OpnPric": float(bench_tail["Open"]),
+            "HghPric": float(bench_tail["High"]),
+            "LwPric": float(bench_tail["Low"]),
+            "ClsPric": float(bench_tail["Close"]),
+            "TtlTradgVol": float(bench_tail["Volume"]),
+        },
+        {
+            "TradDt": "2026-11-03",
+            "TckrSymb": "DEMOB",
+            "SctySrs": "EQ",
+            "OpnPric": float(stock_tail["Open"]),
+            "HghPric": float(stock_tail["High"]),
+            "LwPric": float(stock_tail["Low"]),
+            "ClsPric": float(stock_tail["Close"]),
+            "TtlTradgVol": float(stock_tail["Volume"]),
+        },
+    ])
+    loader = Mock(return_value=bhav_zip)
+    download = Mock(side_effect=[broken_bench, broken_stock])
+    monkeypatch.setattr("yfinance.download", download)
+
+    provider = YahooProvider(bhavcopy_loader=loader)
+    res_bench = provider.fetch(BENCHMARK, "2026-11-03")
+    res_stock = provider.fetch("DEMOB.NS", "2026-11-03")
+
+    assert loader.call_count == 1
+    assert download.call_count == 2
+    assert res_bench.iloc[-1]["Close"] == pytest.approx(float(bench_tail["Close"]))
+    assert res_bench.iloc[-1]["Adj Close"] == pytest.approx(float(bench_tail["Close"]))
+    assert res_stock.iloc[-1]["Close"] == pytest.approx(float(stock_tail["Close"]))
+    assert res_stock.iloc[-1]["Adj Close"] == pytest.approx(float(stock_tail["Close"]))
+
+
+def test_yahoo_provider_rejects_nse_bhavcopy_on_price_basis_mismatch(monkeypatch):
+    frames, _ = synthetic_frames("2026-11-03")
+    expected = frames["DEMOB.NS"].copy()
+    broken = expected.copy()
+    broken.iloc[-1, broken.columns.get_loc("Close")] = np.nan
+    broken.iloc[-1, broken.columns.get_loc("Adj Close")] = np.nan
+    tail = expected.iloc[-1]
+    # Simulate a 1:1 split/bonus mismatch (50% lower price in Bhavcopy vs Yahoo OHL).
+    mismatched_zip = _make_bhavcopy_zip([
+        {
+            "TradDt": "2026-11-03",
+            "TckrSymb": "DEMOB",
+            "SctySrs": "EQ",
+            "OpnPric": float(tail["Open"]) * 0.5,
+            "HghPric": float(tail["High"]) * 0.5,
+            "LwPric": float(tail["Low"]) * 0.5,
+            "ClsPric": float(tail["Close"]) * 0.5,
+            "TtlTradgVol": float(tail["Volume"]),
+        },
+    ])
+    loader = Mock(return_value=mismatched_zip)
+    download = Mock(return_value=broken)
+    monkeypatch.setattr("yfinance.download", download)
+    monkeypatch.setattr("scanner_tracker.market.time.sleep", lambda seconds: None)
+
+    provider = YahooProvider(bhavcopy_loader=loader)
+    with pytest.raises(RuntimeError, match="missing/non-finite.*Close=nan"):
+        provider.fetch("DEMOB.NS", "2026-11-03")
+    assert loader.call_count == 1
+    assert download.call_count == 6
+
+
+def test_yahoo_provider_appends_missing_latest_bar_from_nse_bhavcopy(monkeypatch):
+    frames, _ = synthetic_frames("2026-11-03")
+    expected = frames["DEMOB.NS"].copy()
+    truncated = expected.iloc[:-1].copy()
+    tail = expected.iloc[-1]
+    bhav_zip = _make_bhavcopy_zip([
+        {
+            "TradDt": "2026-11-03",
+            "TckrSymb": "DEMOB",
+            "SctySrs": "EQ",
+            "OpnPric": float(tail["Open"]),
+            "HghPric": float(tail["High"]),
+            "LwPric": float(tail["Low"]),
+            "ClsPric": float(tail["Close"]),
+            "TtlTradgVol": float(tail["Volume"]),
+        },
+    ])
+    loader = Mock(return_value=bhav_zip)
+    download = Mock(return_value=truncated)
+    monkeypatch.setattr("yfinance.download", download)
+
+    result = YahooProvider(bhavcopy_loader=loader).fetch("DEMOB.NS", "2026-11-03")
+    assert loader.call_count == 1
+    assert download.call_count == 1
+    assert result.index[-1] == pd.Timestamp("2026-11-03")
+    assert result.iloc[-1]["Close"] == pytest.approx(float(tail["Close"]))
+    assert result.iloc[-1]["Adj Close"] == pytest.approx(float(tail["Close"]))
+
+
+def test_yahoo_provider_rejects_bhavcopy_append_on_large_split_gap(monkeypatch):
+    frames, _ = synthetic_frames("2026-11-03")
+    expected = frames["DEMOB.NS"].copy()
+    truncated = expected.iloc[:-1].copy()
+    prev_close = float(truncated.iloc[-1]["Close"])
+    # 50% drop simulates an unadjusted 1:1 bonus/split when Yahoo hasn't published cutoff yet.
+    split_zip = _make_bhavcopy_zip([
+        {
+            "TradDt": "2026-11-03",
+            "TckrSymb": "DEMOB",
+            "SctySrs": "EQ",
+            "OpnPric": prev_close * 0.5,
+            "HghPric": prev_close * 0.51,
+            "LwPric": prev_close * 0.49,
+            "ClsPric": prev_close * 0.5,
+            "TtlTradgVol": 100000,
+        },
+    ])
+    loader = Mock(return_value=split_zip)
+    download = Mock(return_value=truncated)
+    monkeypatch.setattr("yfinance.download", download)
+
+    result = YahooProvider(bhavcopy_loader=loader).fetch("DEMOB.NS", "2026-11-03")
+    assert loader.call_count == 1
+    assert result.index[-1] == pd.Timestamp("2026-11-02")
 
 
 def test_equity_canary_aborts_early_on_market_wide_unsettled_close_nan(service, exchange, monkeypatch):
