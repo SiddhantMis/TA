@@ -1,0 +1,1207 @@
+{
+ "as_of": "2026-12-15",
+ "benchmark": "NIFTYBEES.NS",
+ "counts": {
+  "universe": 489,
+  "rankable": 487,
+  "liquid": 200,
+  "above_200dma": 123,
+  "failed_to_load": 12,
+  "partial_scan_time_limit": false,
+  "load_coverage_pct": 97.6
+ },
+ "leaders": [
+  {
+   "ticker": "CUPID.NS",
+   "rank": 1,
+   "rs12_1": 420.56,
+   "close": 442.25,
+   "fired": [
+    "pullback20"
+   ]
+  },
+  {
+   "ticker": "HFCL.NS",
+   "rank": 2,
+   "rs12_1": 201.1,
+   "close": 183.15,
+   "fired": []
+  },
+  {
+   "ticker": "ATHERENERG.NS",
+   "rank": 3,
+   "rs12_1": 191.23,
+   "close": 2061.0,
+   "fired": []
+  },
+  {
+   "ticker": "WELCORP.NS",
+   "rank": 4,
+   "rs12_1": 173.89,
+   "close": 2213.2,
+   "fired": []
+  },
+  {
+   "ticker": "MTARTECH.NS",
+   "rank": 5,
+   "rs12_1": 157.22,
+   "close": 6946.5,
+   "fired": []
+  },
+  {
+   "ticker": "ACUTAAS.NS",
+   "rank": 6,
+   "rs12_1": 139.88,
+   "close": 4189.7,
+   "fired": []
+  },
+  {
+   "ticker": "LAURUSLABS.NS",
+   "rank": 7,
+   "rs12_1": 139.74,
+   "close": 2826.5,
+   "fired": []
+  },
+  {
+   "ticker": "SYRMA.NS",
+   "rank": 8,
+   "rs12_1": 105.74,
+   "close": 1608.8,
+   "fired": []
+  },
+  {
+   "ticker": "GLAND.NS",
+   "rank": 9,
+   "rs12_1": 94.95,
+   "close": 3355.4,
+   "fired": []
+  },
+  {
+   "ticker": "SONACOMS.NS",
+   "rank": 10,
+   "rs12_1": 90.78,
+   "close": 999.0,
+   "fired": []
+  },
+  {
+   "ticker": "WELSPUNLIV.NS",
+   "rank": 11,
+   "rs12_1": 88.98,
+   "close": 291.1,
+   "fired": []
+  },
+  {
+   "ticker": "TDPOWERSYS.NS",
+   "rank": 12,
+   "rs12_1": 86.36,
+   "close": 617.25,
+   "fired": []
+  },
+  {
+   "ticker": "MCX.NS",
+   "rank": 13,
+   "rs12_1": 83.44,
+   "close": 3963.0,
+   "fired": []
+  },
+  {
+   "ticker": "DIVISLAB.NS",
+   "rank": 14,
+   "rs12_1": 80.65,
+   "close": 12920.0,
+   "fired": []
+  },
+  {
+   "ticker": "LENSKART.NS",
+   "rank": 15,
+   "rs12_1": 77.42,
+   "close": 727.45,
+   "fired": [
+    "pullback20"
+   ]
+  },
+  {
+   "ticker": "NAVINFLUOR.NS",
+   "rank": 16,
+   "rs12_1": 76.82,
+   "close": 11776.0,
+   "fired": []
+  },
+  {
+   "ticker": "AEGISLOG.NS",
+   "rank": 17,
+   "rs12_1": 69.29,
+   "close": 1379.8,
+   "fired": []
+  },
+  {
+   "ticker": "MAHABANK.NS",
+   "rank": 18,
+   "rs12_1": 69.04,
+   "close": 104.26,
+   "fired": []
+  },
+  {
+   "ticker": "APARINDS.NS",
+   "rank": 19,
+   "rs12_1": 68.55,
+   "close": 15055.0,
+   "fired": [
+    "pullback20"
+   ]
+  },
+  {
+   "ticker": "BHEL.NS",
+   "rank": 20,
+   "rs12_1": 60.76,
+   "close": 433.8,
+   "fired": [
+    "pullback20"
+   ]
+  }
+ ],
+ "ranked": [
+  {
+   "ticker": "CUPID.NS",
+   "rank": 1,
+   "rs12_1": 420.56,
+   "close": 442.25
+  },
+  {
+   "ticker": "HFCL.NS",
+   "rank": 2,
+   "rs12_1": 201.1,
+   "close": 183.15
+  },
+  {
+   "ticker": "ATHERENERG.NS",
+   "rank": 3,
+   "rs12_1": 191.23,
+   "close": 2061.0
+  },
+  {
+   "ticker": "WELCORP.NS",
+   "rank": 4,
+   "rs12_1": 173.89,
+   "close": 2213.2
+  },
+  {
+   "ticker": "MTARTECH.NS",
+   "rank": 5,
+   "rs12_1": 157.22,
+   "close": 6946.5
+  },
+  {
+   "ticker": "ACUTAAS.NS",
+   "rank": 6,
+   "rs12_1": 139.88,
+   "close": 4189.7
+  },
+  {
+   "ticker": "LAURUSLABS.NS",
+   "rank": 7,
+   "rs12_1": 139.74,
+   "close": 2826.5
+  },
+  {
+   "ticker": "SYRMA.NS",
+   "rank": 8,
+   "rs12_1": 105.74,
+   "close": 1608.8
+  },
+  {
+   "ticker": "GLAND.NS",
+   "rank": 9,
+   "rs12_1": 94.95,
+   "close": 3355.4
+  },
+  {
+   "ticker": "SONACOMS.NS",
+   "rank": 10,
+   "rs12_1": 90.78,
+   "close": 999.0
+  },
+  {
+   "ticker": "WELSPUNLIV.NS",
+   "rank": 11,
+   "rs12_1": 88.98,
+   "close": 291.1
+  },
+  {
+   "ticker": "TDPOWERSYS.NS",
+   "rank": 12,
+   "rs12_1": 86.36,
+   "close": 617.25
+  },
+  {
+   "ticker": "MCX.NS",
+   "rank": 13,
+   "rs12_1": 83.44,
+   "close": 3963.0
+  },
+  {
+   "ticker": "DIVISLAB.NS",
+   "rank": 14,
+   "rs12_1": 80.65,
+   "close": 12920.0
+  },
+  {
+   "ticker": "LENSKART.NS",
+   "rank": 15,
+   "rs12_1": 77.42,
+   "close": 727.45
+  },
+  {
+   "ticker": "NAVINFLUOR.NS",
+   "rank": 16,
+   "rs12_1": 76.82,
+   "close": 11776.0
+  },
+  {
+   "ticker": "AEGISLOG.NS",
+   "rank": 17,
+   "rs12_1": 69.29,
+   "close": 1379.8
+  },
+  {
+   "ticker": "MAHABANK.NS",
+   "rank": 18,
+   "rs12_1": 69.04,
+   "close": 104.26
+  },
+  {
+   "ticker": "APARINDS.NS",
+   "rank": 19,
+   "rs12_1": 68.55,
+   "close": 15055.0
+  },
+  {
+   "ticker": "BHEL.NS",
+   "rank": 20,
+   "rs12_1": 60.76,
+   "close": 433.8
+  },
+  {
+   "ticker": "DATAPATTNS.NS",
+   "rank": 21,
+   "rs12_1": 57.79,
+   "close": 4645.0
+  },
+  {
+   "ticker": "AZAD.NS",
+   "rank": 22,
+   "rs12_1": 54.13,
+   "close": 2709.6
+  },
+  {
+   "ticker": "SOLARINDS.NS",
+   "rank": 23,
+   "rs12_1": 54.11,
+   "close": 20100.0
+  },
+  {
+   "ticker": "AUROPHARMA.NS",
+   "rank": 24,
+   "rs12_1": 53.47,
+   "close": 1917.1
+  },
+  {
+   "ticker": "WOCKPHARMA.NS",
+   "rank": 25,
+   "rs12_1": 52.22,
+   "close": 2339.2
+  },
+  {
+   "ticker": "GROWW.NS",
+   "rank": 26,
+   "rs12_1": 51.96,
+   "close": 234.18
+  },
+  {
+   "ticker": "BALRAMCHIN.NS",
+   "rank": 27,
+   "rs12_1": 51.49,
+   "close": 661.15
+  },
+  {
+   "ticker": "PAYTM.NS",
+   "rank": 28,
+   "rs12_1": 47.44,
+   "close": 1649.0
+  },
+  {
+   "ticker": "RADICO.NS",
+   "rank": 29,
+   "rs12_1": 47.31,
+   "close": 4400.0
+  },
+  {
+   "ticker": "NYKAA.NS",
+   "rank": 30,
+   "rs12_1": 46.49,
+   "close": 376.8
+  },
+  {
+   "ticker": "KALYANKJIL.NS",
+   "rank": 31,
+   "rs12_1": 45.27,
+   "close": 706.5
+  },
+  {
+   "ticker": "MOTHERSON.NS",
+   "rank": 32,
+   "rs12_1": 44.64,
+   "close": 169.0
+  },
+  {
+   "ticker": "BSE.NS",
+   "rank": 33,
+   "rs12_1": 43.37,
+   "close": 4060.0
+  },
+  {
+   "ticker": "FEDERALBNK.NS",
+   "rank": 34,
+   "rs12_1": 42.9,
+   "close": 350.25
+  },
+  {
+   "ticker": "ABB.NS",
+   "rank": 35,
+   "rs12_1": 41.69,
+   "close": 7434.0
+  },
+  {
+   "ticker": "UNIONBANK.NS",
+   "rank": 36,
+   "rs12_1": 39.5,
+   "close": 205.6
+  },
+  {
+   "ticker": "NETWEB.NS",
+   "rank": 37,
+   "rs12_1": 39.42,
+   "close": 4410.7
+  },
+  {
+   "ticker": "PPLPHARMA.NS",
+   "rank": 38,
+   "rs12_1": 39.13,
+   "close": 272.76
+  },
+  {
+   "ticker": "ANGELONE.NS",
+   "rank": 39,
+   "rs12_1": 38.47,
+   "close": 402.0
+  },
+  {
+   "ticker": "BOSCHLTD.NS",
+   "rank": 40,
+   "rs12_1": 37.82,
+   "close": 58000.0
+  }
+ ],
+ "liquid": [
+  {
+   "ticker": "ABB.NS",
+   "close": 7434.0
+  },
+  {
+   "ticker": "APLAPOLLO.NS",
+   "close": 1590.5
+  },
+  {
+   "ticker": "AUBANK.NS",
+   "close": 956.7
+  },
+  {
+   "ticker": "ACUTAAS.NS",
+   "close": 4189.7
+  },
+  {
+   "ticker": "ADANIENSOL.NS",
+   "close": 1340.4
+  },
+  {
+   "ticker": "ADANIENT.NS",
+   "close": 2444.7
+  },
+  {
+   "ticker": "ADANIGREEN.NS",
+   "close": 1147.2
+  },
+  {
+   "ticker": "ADANIPORTS.NS",
+   "close": 1837.9
+  },
+  {
+   "ticker": "ADANIPOWER.NS",
+   "close": 192.39
+  },
+  {
+   "ticker": "ABCAPITAL.NS",
+   "close": 411.35
+  },
+  {
+   "ticker": "AEGISLOG.NS",
+   "close": 1379.8
+  },
+  {
+   "ticker": "AMBER.NS",
+   "close": 6774.0
+  },
+  {
+   "ticker": "ANGELONE.NS",
+   "close": 402.0
+  },
+  {
+   "ticker": "APARINDS.NS",
+   "close": 15055.0
+  },
+  {
+   "ticker": "APOLLOHOSP.NS",
+   "close": 9576.5
+  },
+  {
+   "ticker": "ASHOKLEY.NS",
+   "close": 151.81
+  },
+  {
+   "ticker": "ASIANPAINT.NS",
+   "close": 2611.2
+  },
+  {
+   "ticker": "ATHERENERG.NS",
+   "close": 2061.0
+  },
+  {
+   "ticker": "AUROPHARMA.NS",
+   "close": 1917.1
+  },
+  {
+   "ticker": "DMART.NS",
+   "close": 3477.4
+  },
+  {
+   "ticker": "AXISBANK.NS",
+   "close": 1462.3
+  },
+  {
+   "ticker": "AZAD.NS",
+   "close": 2709.6
+  },
+  {
+   "ticker": "BSE.NS",
+   "close": 4060.0
+  },
+  {
+   "ticker": "BAJAJ-AUTO.NS",
+   "close": 10763.0
+  },
+  {
+   "ticker": "BAJFINANCE.NS",
+   "close": 1094.7
+  },
+  {
+   "ticker": "BAJAJFINSV.NS",
+   "close": 1899.5
+  },
+  {
+   "ticker": "BALRAMCHIN.NS",
+   "close": 661.15
+  },
+  {
+   "ticker": "BANDHANBNK.NS",
+   "close": 154.6
+  },
+  {
+   "ticker": "BANKBARODA.NS",
+   "close": 296.45
+  },
+  {
+   "ticker": "MAHABANK.NS",
+   "close": 104.26
+  },
+  {
+   "ticker": "BDL.NS",
+   "close": 1142.0
+  },
+  {
+   "ticker": "BEL.NS",
+   "close": 426.9
+  },
+  {
+   "ticker": "BHARATFORG.NS",
+   "close": 1975.0
+  },
+  {
+   "ticker": "BHEL.NS",
+   "close": 433.8
+  },
+  {
+   "ticker": "BPCL.NS",
+   "close": 301.0
+  },
+  {
+   "ticker": "BHARTIARTL.NS",
+   "close": 2021.2
+  },
+  {
+   "ticker": "GROWW.NS",
+   "close": 234.18
+  },
+  {
+   "ticker": "BIOCON.NS",
+   "close": 421.0
+  },
+  {
+   "ticker": "BOSCHLTD.NS",
+   "close": 58000.0
+  },
+  {
+   "ticker": "BRITANNIA.NS",
+   "close": 4858.8
+  },
+  {
+   "ticker": "CGPOWER.NS",
+   "close": 790.0
+  },
+  {
+   "ticker": "CANBK.NS",
+   "close": 129.74
+  },
+  {
+   "ticker": "CGCL.NS",
+   "close": 251.84
+  },
+  {
+   "ticker": "CARTRADE.NS",
+   "close": 2552.6
+  },
+  {
+   "ticker": "CDSL.NS",
+   "close": 1418.0
+  },
+  {
+   "ticker": "CHENNPETRO.NS",
+   "close": 1143.4
+  },
+  {
+   "ticker": "CHOLAFIN.NS",
+   "close": 1757.0
+  },
+  {
+   "ticker": "CIPLA.NS",
+   "close": 1523.0
+  },
+  {
+   "ticker": "COALINDIA.NS",
+   "close": 384.95
+  },
+  {
+   "ticker": "COCHINSHIP.NS",
+   "close": 1114.0
+  },
+  {
+   "ticker": "COFORGE.NS",
+   "close": 2286.5
+  },
+  {
+   "ticker": "CUMMINSIND.NS",
+   "close": 4313.0
+  },
+  {
+   "ticker": "CUPID.NS",
+   "close": 442.25
+  },
+  {
+   "ticker": "DLF.NS",
+   "close": 810.25
+  },
+  {
+   "ticker": "DATAPATTNS.NS",
+   "close": 4645.0
+  },
+  {
+   "ticker": "DELHIVERY.NS",
+   "close": 477.0
+  },
+  {
+   "ticker": "DIVISLAB.NS",
+   "close": 12920.0
+  },
+  {
+   "ticker": "DIXON.NS",
+   "close": 12605.0
+  },
+  {
+   "ticker": "DRREDDY.NS",
+   "close": 1383.4
+  },
+  {
+   "ticker": "EICHERMOT.NS",
+   "close": 8460.0
+  },
+  {
+   "ticker": "ETERNAL.NS",
+   "close": 408.6
+  },
+  {
+   "ticker": "EXIDEIND.NS",
+   "close": 394.2
+  },
+  {
+   "ticker": "NYKAA.NS",
+   "close": 376.8
+  },
+  {
+   "ticker": "FEDERALBNK.NS",
+   "close": 350.25
+  },
+  {
+   "ticker": "FORCEMOT.NS",
+   "close": 25745.0
+  },
+  {
+   "ticker": "FORTIS.NS",
+   "close": 882.0
+  },
+  {
+   "ticker": "GAIL.NS",
+   "close": 186.65
+  },
+  {
+   "ticker": "GVT&D.NS",
+   "close": 4108.6
+  },
+  {
+   "ticker": "GMRAIRPORT.NS",
+   "close": 93.85
+  },
+  {
+   "ticker": "GLAND.NS",
+   "close": 3355.4
+  },
+  {
+   "ticker": "GLENMARK.NS",
+   "close": 3083.1
+  },
+  {
+   "ticker": "GRASIM.NS",
+   "close": 3144.7
+  },
+  {
+   "ticker": "HCLTECH.NS",
+   "close": 1528.8
+  },
+  {
+   "ticker": "HDFCAMC.NS",
+   "close": 2716.0
+  },
+  {
+   "ticker": "HDFCBANK.NS",
+   "close": 874.2
+  },
+  {
+   "ticker": "HDFCLIFE.NS",
+   "close": 609.3
+  },
+  {
+   "ticker": "HEGAM.NS",
+   "close": 336.6
+  },
+  {
+   "ticker": "HFCL.NS",
+   "close": 183.15
+  },
+  {
+   "ticker": "HEROMOTOCO.NS",
+   "close": 5352.0
+  },
+  {
+   "ticker": "HSCL.NS",
+   "close": 588.95
+  },
+  {
+   "ticker": "HINDALCO.NS",
+   "close": 923.95
+  },
+  {
+   "ticker": "HAL.NS",
+   "close": 5509.5
+  },
+  {
+   "ticker": "HINDCOPPER.NS",
+   "close": 382.1
+  },
+  {
+   "ticker": "HINDPETRO.NS",
+   "close": 394.45
+  },
+  {
+   "ticker": "HINDUNILVR.NS",
+   "close": 2180.0
+  },
+  {
+   "ticker": "HINDZINC.NS",
+   "close": 536.6
+  },
+  {
+   "ticker": "POWERINDIA.NS",
+   "close": 30745.0
+  },
+  {
+   "ticker": "HYUNDAI.NS",
+   "close": 1968.2
+  },
+  {
+   "ticker": "ICICIBANK.NS",
+   "close": 1667.5
+  },
+  {
+   "ticker": "ICICIGI.NS",
+   "close": 1659.5
+  },
+  {
+   "ticker": "IDFCFIRSTB.NS",
+   "close": 82.2
+  },
+  {
+   "ticker": "IFCI.NS",
+   "close": 53.06
+  },
+  {
+   "ticker": "IIFL.NS",
+   "close": 525.8
+  },
+  {
+   "ticker": "ITC.NS",
+   "close": 299.1
+  },
+  {
+   "ticker": "INDIANB.NS",
+   "close": 918.55
+  },
+  {
+   "ticker": "INDHOTEL.NS",
+   "close": 911.4
+  },
+  {
+   "ticker": "IOC.NS",
+   "close": 146.05
+  },
+  {
+   "ticker": "INDUSTOWER.NS",
+   "close": 381.15
+  },
+  {
+   "ticker": "INDUSINDBK.NS",
+   "close": 963.7
+  },
+  {
+   "ticker": "NAUKRI.NS",
+   "close": 1300.0
+  },
+  {
+   "ticker": "INFY.NS",
+   "close": 1164.1
+  },
+  {
+   "ticker": "INDIGO.NS",
+   "close": 5793.0
+  },
+  {
+   "ticker": "JSWSTEEL.NS",
+   "close": 1302.5
+  },
+  {
+   "ticker": "JIOFIN.NS",
+   "close": 212.45
+  },
+  {
+   "ticker": "KEI.NS",
+   "close": 3746.2
+  },
+  {
+   "ticker": "KPITTECH.NS",
+   "close": 551.45
+  },
+  {
+   "ticker": "KALYANKJIL.NS",
+   "close": 706.5
+  },
+  {
+   "ticker": "KAYNES.NS",
+   "close": 2622.0
+  },
+  {
+   "ticker": "KIRLOSENG.NS",
+   "close": 1552.6
+  },
+  {
+   "ticker": "KOTAKBANK.NS",
+   "close": 516.2
+  },
+  {
+   "ticker": "LTF.NS",
+   "close": 267.15
+  },
+  {
+   "ticker": "LGEINDIA.NS",
+   "close": 1764.3
+  },
+  {
+   "ticker": "LICHSGFIN.NS",
+   "close": 565.85
+  },
+  {
+   "ticker": "LTM.NS",
+   "close": 4477.4
+  },
+  {
+   "ticker": "LT.NS",
+   "close": 4261.0
+  },
+  {
+   "ticker": "LAURUSLABS.NS",
+   "close": 2826.5
+  },
+  {
+   "ticker": "LENSKART.NS",
+   "close": 727.45
+  },
+  {
+   "ticker": "LICI.NS",
+   "close": 416.25
+  },
+  {
+   "ticker": "LODHA.NS",
+   "close": 1248.0
+  },
+  {
+   "ticker": "LUPIN.NS",
+   "close": 2100.1
+  },
+  {
+   "ticker": "MTARTECH.NS",
+   "close": 6946.5
+  },
+  {
+   "ticker": "M&M.NS",
+   "close": 3523.2
+  },
+  {
+   "ticker": "MANAPPURAM.NS",
+   "close": 255.25
+  },
+  {
+   "ticker": "MRPL.NS",
+   "close": 151.75
+  },
+  {
+   "ticker": "MARICO.NS",
+   "close": 955.0
+  },
+  {
+   "ticker": "MARUTI.NS",
+   "close": 13653.0
+  },
+  {
+   "ticker": "MFSL.NS",
+   "close": 1412.4
+  },
+  {
+   "ticker": "MAXHEALTH.NS",
+   "close": 1096.4
+  },
+  {
+   "ticker": "MAZDOCK.NS",
+   "close": 1902.8
+  },
+  {
+   "ticker": "MPHASIS.NS",
+   "close": 2524.8
+  },
+  {
+   "ticker": "MCX.NS",
+   "close": 3963.0
+  },
+  {
+   "ticker": "MUTHOOTFIN.NS",
+   "close": 2494.9
+  },
+  {
+   "ticker": "NTPC.NS",
+   "close": 319.0
+  },
+  {
+   "ticker": "NATIONALUM.NS",
+   "close": 298.5
+  },
+  {
+   "ticker": "NAVINFLUOR.NS",
+   "close": 11776.0
+  },
+  {
+   "ticker": "NESTLEIND.NS",
+   "close": 1288.8
+  },
+  {
+   "ticker": "NETWEB.NS",
+   "close": 4410.7
+  },
+  {
+   "ticker": "ONGC.NS",
+   "close": 218.0
+  },
+  {
+   "ticker": "OLAELEC.NS",
+   "close": 30.54
+  },
+  {
+   "ticker": "PAYTM.NS",
+   "close": 1649.0
+  },
+  {
+   "ticker": "OFSS.NS",
+   "close": 9573.0
+  },
+  {
+   "ticker": "POLICYBZR.NS",
+   "close": 1206.4
+  },
+  {
+   "ticker": "PATANJALI.NS",
+   "close": 329.5
+  },
+  {
+   "ticker": "PERSISTENT.NS",
+   "close": 6406.5
+  },
+  {
+   "ticker": "PWL.NS",
+   "close": 145.32
+  },
+  {
+   "ticker": "PIDILITIND.NS",
+   "close": 1636.0
+  },
+  {
+   "ticker": "PINELABS.NS",
+   "close": 160.66
+  },
+  {
+   "ticker": "PPLPHARMA.NS",
+   "close": 272.76
+  },
+  {
+   "ticker": "POLYCAB.NS",
+   "close": 7458.0
+  },
+  {
+   "ticker": "PFC.NS",
+   "close": 316.0
+  },
+  {
+   "ticker": "POWERGRID.NS",
+   "close": 263.5
+  },
+  {
+   "ticker": "PNB.NS",
+   "close": 145.15
+  },
+  {
+   "ticker": "RBLBANK.NS",
+   "close": 416.5
+  },
+  {
+   "ticker": "RECLTD.NS",
+   "close": 284.75
+  },
+  {
+   "ticker": "RADICO.NS",
+   "close": 4400.0
+  },
+  {
+   "ticker": "REDINGTON.NS",
+   "close": 307.65
+  },
+  {
+   "ticker": "RELIANCE.NS",
+   "close": 1271.0
+  },
+  {
+   "ticker": "SBILIFE.NS",
+   "close": 1813.0
+  },
+  {
+   "ticker": "MOTHERSON.NS",
+   "close": 169.0
+  },
+  {
+   "ticker": "SHRIRAMFIN.NS",
+   "close": 897.0
+  },
+  {
+   "ticker": "ENRIN.NS",
+   "close": 3410.0
+  },
+  {
+   "ticker": "SOLARINDS.NS",
+   "close": 20100.0
+  },
+  {
+   "ticker": "SONACOMS.NS",
+   "close": 999.0
+  },
+  {
+   "ticker": "SBIN.NS",
+   "close": 1119.4
+  },
+  {
+   "ticker": "SAIL.NS",
+   "close": 155.99
+  },
+  {
+   "ticker": "STLTECH.NS",
+   "close": 530.1
+  },
+  {
+   "ticker": "SUNPHARMA.NS",
+   "close": 2042.6
+  },
+  {
+   "ticker": "SUZLON.NS",
+   "close": 33.9
+  },
+  {
+   "ticker": "SWIGGY.NS",
+   "close": 216.02
+  },
+  {
+   "ticker": "SYRMA.NS",
+   "close": 1608.8
+  },
+  {
+   "ticker": "TDPOWERSYS.NS",
+   "close": 617.25
+  },
+  {
+   "ticker": "TVSMOTOR.NS",
+   "close": 4475.2
+  },
+  {
+   "ticker": "TCS.NS",
+   "close": 2630.0
+  },
+  {
+   "ticker": "TATACONSUM.NS",
+   "close": 1144.4
+  },
+  {
+   "ticker": "TATAELXSI.NS",
+   "close": 3779.8
+  },
+  {
+   "ticker": "TMCV.NS",
+   "close": 410.3
+  },
+  {
+   "ticker": "TMPV.NS",
+   "close": 261.6
+  },
+  {
+   "ticker": "TATAPOWER.NS",
+   "close": 324.8
+  },
+  {
+   "ticker": "TATASTEEL.NS",
+   "close": 160.0
+  },
+  {
+   "ticker": "TECHM.NS",
+   "close": 958.35
+  },
+  {
+   "ticker": "TEJASNET.NS",
+   "close": 401.95
+  },
+  {
+   "ticker": "NIACL.NS",
+   "close": 139.17
+  },
+  {
+   "ticker": "TITAN.NS",
+   "close": 4784.5
+  },
+  {
+   "ticker": "TORNTPHARM.NS",
+   "close": 5106.5
+  },
+  {
+   "ticker": "TRENT.NS",
+   "close": 3204.2
+  },
+  {
+   "ticker": "ULTRACEMCO.NS",
+   "close": 12113.0
+  },
+  {
+   "ticker": "UNIONBANK.NS",
+   "close": 205.6
+  },
+  {
+   "ticker": "URBANCO.NS",
+   "close": 193.82
+  },
+  {
+   "ticker": "VBL.NS",
+   "close": 413.7
+  },
+  {
+   "ticker": "VEDL.NS",
+   "close": 230.59
+  },
+  {
+   "ticker": "IDEA.NS",
+   "close": 11.5
+  },
+  {
+   "ticker": "WAAREEENER.NS",
+   "close": 2347.0
+  },
+  {
+   "ticker": "WELCORP.NS",
+   "close": 2213.2
+  },
+  {
+   "ticker": "WELSPUNLIV.NS",
+   "close": 291.1
+  },
+  {
+   "ticker": "WIPRO.NS",
+   "close": 194.19
+  },
+  {
+   "ticker": "WOCKPHARMA.NS",
+   "close": 2339.2
+  },
+  {
+   "ticker": "YESBANK.NS",
+   "close": 18.07
+  },
+  {
+   "ticker": "ZEEL.NS",
+   "close": 67.79
+  },
+  {
+   "ticker": "ZENSARTECH.NS",
+   "close": 571.25
+  },
+  {
+   "ticker": "ZYDUSLIFE.NS",
+   "close": 1264.5
+  }
+ ]
+}
